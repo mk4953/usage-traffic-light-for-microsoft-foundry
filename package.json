@@ -1,0 +1,71 @@
+{
+  "name": "usage-traffic-light-for-microsoft-foundry",
+  "displayName": "Usage Traffic Light for Microsoft Foundry",
+  "description": "Shows how much of your monthly Microsoft Foundry budget you have spent, in the status bar.",
+  "version": "0.1.0",
+  "publisher": "MevltK",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#4A0D45",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mk4953/usage-traffic-light-for-microsoft-foundry.git"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "foundry",
+    "azure",
+    "azure openai",
+    "cost",
+    "budget",
+    "status bar"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "foundryUsageStatus.refresh",
+        "title": "Refresh Cost",
+        "category": "Foundry Cost"
+      },
+      {
+        "command": "foundryUsageStatus.chooseScope",
+        "title": "Choose Subscription or Resource Group",
+        "category": "Foundry Cost"
+      },
+      {
+        "command": "foundryUsageStatus.setBudget",
+        "title": "Set Monthly Budget",
+        "category": "Foundry Cost"
+      }
+    ],
+    "configuration": {
+      "title": "Foundry Cost Status",
+      "properties": {
+        "foundryUsageStatus.monthlyBudget": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "description": "How much you want to spend on Foundry each month, in your Azure billing currency."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/costParser.test.js"
+  }
+}

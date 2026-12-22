@@ -1,0 +1,5 @@
+test/**
+*.vsix
+.gitignore
+images/demo.gif
+images/status-*.png
